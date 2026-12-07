@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Greek Mythology Family Tree</title>
+<style>
+:root{color-scheme:light;--bg:#E2CEB1;--ink:#411900;--box:#D0B88F}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow:hidden}
+#bar{position:fixed;z-index:5;top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:linear-gradient(#E2CEB1f2,#E2CEB100);pointer-events:none}
+#bar>*{pointer-events:auto}
+h1{font-size:14px;margin:0 12px 0 0;font-weight:normal;letter-spacing:.16em;text-transform:uppercase}
+input{width:min(260px,60vw);padding:8px 14px;border-radius:3px;border:1.5px solid var(--ink);background:#F4EADA;color:var(--ink);font:inherit;font-size:14px;outline:none}
+input::placeholder{color:#7a5a3a}input.bad{border-color:#b3261e;background:#f6dcd8}
+button{width:34px;height:34px;border-radius:3px;border:1.5px solid var(--ink);background:#F4EADA;color:var(--ink);font-size:17px;cursor:pointer}
+button.w{width:auto;padding:0 14px;border-radius:3px;font:inherit;font-size:13px}button:hover{background:#fff}
+svg{width:100%;height:100%;display:block;cursor:grab;touch-action:none}svg:active{cursor:grabbing}
+.e{fill:none;stroke:#fff;stroke-width:1.7;vector-effect:non-scaling-stroke}
+.e.s{stroke:#411900;stroke-width:3.2;opacity:.16}.e.h{stroke-width:2.8}.e.s.h{stroke-width:4.6;opacity:.35}
+.n{cursor:pointer}.n rect{fill:var(--box);stroke:#fff;stroke-width:2;filter:drop-shadow(0 1px 2px #41190055)}
+.n rect{transition:filter .18s,transform .18s}
+.n:not(.f):hover rect{filter:drop-shadow(0 5px 7px #41190088);transform:translateY(-2px)}
+.n.f rect{filter:drop-shadow(0 0 7px #411900)}
+.n text{text-anchor:middle;pointer-events:none}
+.nm{font-size:13px;font-weight:600;letter-spacing:.04em}
+.cp .nm{fill:#B6FCD5}.ct .nm{fill:#CAE9F5}.co .nm{fill:#411900}
+.cp .nm,.ct .nm{stroke:#411900;stroke-width:2px;paint-order:stroke;stroke-linejoin:round}
+.d{opacity:0;transition:opacity .25s;font-size:11.5px;paint-order:stroke;stroke:#E2CEB1;stroke-width:3px}
+.z .d,.n.f .d{opacity:1}
+.d.r{fill:#4a1f00;font-weight:bold}.d.l{fill:#2b1d12;font-style:italic}
+#lg{position:fixed;left:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:#E2CEBBe6;padding:8px 12px;border-radius:3px;border:1px solid #411900}
+#lg i{display:inline-block;width:12px;height:12px;border-radius:1px;margin-right:6px;border:1.5px solid #411900;vertical-align:-1px}
+</style></head><body>
+<div id="bar"><h1>Greek Mythology Family Tree</h1><input id="q" list="dl" placeholder="Search a god…" autocomplete="off"><datalist id="dl"></datalist><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button class="w" id="fit">Fit all</button></div>
+<svg id="s"><g id="w"><g id="lg2"></g><g id="ng"></g></g></svg>
+<div id="lg"><span><i style="background:#B6FCD5"></i>Primordial</span><span><i style="background:#CAE9F5"></i>Titan</span><span><i style="background:#411900"></i>Olympian</span><span>Drag to pan · scroll or pinch to zoom · click or search a god · arrow keys move between gods</span></div>
+<script>
+const D=`chaos|Chaos|God of the primordial void|Cosmic ancestor of all
+gaia|Gaia|Goddess of the Earth|Grandmother|chaos
+tartarus|Tartarus|God of the abyss|Primordial elder|chaos
+nyx|Nyx|Goddess of the night|Primordial elder|chaos
+erebus|Erebus|God of darkness|Primordial elder|chaos
+hemera|Hemera|Goddess of day|Primordial kin|nyx,erebus
+aether|Aether|God of the bright upper air|Primordial kin|nyx,erebus
+pontus|Pontus|God of the sea|Uncle|gaia
+uranus|Uranus|God of the sky|Grandfather|gaia
+oceanus|Oceanus|Titan god of the encircling river|Uncle|uranus,gaia
+coeus|Coeus|Titan god of intellect|Uncle|uranus,gaia
+crius|Crius|Titan god of constellations|Uncle|uranus,gaia
+hyperion|Hyperion|Titan god of light|Uncle|uranus,gaia
+iapetus|Iapetus|Titan god of mortality|Uncle|uranus,gaia
+cronus|Cronus|Titan king; god of time & harvest|Father|uranus,gaia
+theia|Theia|Titaness of sight & shining|Aunt|uranus,gaia
+rhea|Rhea|Titaness of motherhood|Mother|uranus,gaia
+themis|Themis|Titaness of divine law|Aunt and second wife|uranus,gaia
+mnemosyne|Mnemosyne|Titaness of memory|Aunt; mother of the Muses|uranus,gaia
+phoebe|Phoebe|Titaness of prophecy|Aunt|uranus,gaia
+tethys|Tethys|Titaness of fresh water|Aunt|uranus,gaia
+aphrodite|Aphrodite|Goddess of love & beauty|Aunt (Hesiod) or daughter (Homer)|uranus|4
+hestia|Hestia|Goddess of hearth & home|Sister|cronus,rhea
+demeter|Demeter|Goddess of harvest|Sister|cronus,rhea
+hera|Hera|Queen of the gods; goddess of marriage|Wife and sister|cronus,rhea
+hades|Hades|God of the underworld & wealth|Brother|cronus,rhea
+poseidon|Poseidon|God of the sea & earthquakes|Brother|cronus,rhea
+zeus|Zeus|King of the gods; god of sky & thunder|Himself, king of the gods|cronus,rhea
+athena|Athena|Goddess of wisdom & strategy|Daughter|zeus,metis
+apollo|Apollo|God of sun, music & prophecy|Son|zeus,leto
+artemis|Artemis|Goddess of the hunt & moon|Daughter|zeus,leto
+ares|Ares|God of war|Son|zeus,hera
+hephaestus|Hephaestus|God of fire & the forge|Son (Hera bore him alone)|hera
+hermes|Hermes|God of travel, trade & messengers|Son|zeus,maia
+dionysus|Dionysus|God of wine & festivity|Son|zeus,semele`;
+const T=s=>new Set(s.split(' ')),PR=T('chaos gaia tartarus nyx erebus uranus pontus hemera aether'),TI=T('oceanus coeus crius hyperion iapetus cronus theia rhea themis mnemosyne phoebe tethys'),OL=T('zeus hera poseidon demeter athena apollo artemis ares aphrodite hephaestus hermes dionysus hestia hades');
+const N={};D.split('\n').forEach(s=>{const[id,name,role,rel,p,g]=s.split('|');N[id]={id,name,role,rel,par:p?p.split(','):[],g:g?+g:null,kids:[]}});
+const A=Object.values(N);A.forEach(n=>{n.P=n.par.map(i=>N[i]).filter(Boolean);n.P.forEach(p=>p.kids.push(n))});
+const gen=n=>n.g==null?(n.g=n.P.length?gen(n.P[0])+1:0):n.g;A.forEach(gen);
+const G=Math.max(...A.map(n=>n.g)),rows=[...Array(G+1)].map(()=>[]),W=190,H=200;
+let seen=new Set,o=0;(function v(n){if(seen.has(n))return;seen.add(n);n.o=o++;n.kids.forEach(v)})(N.chaos);
+A.forEach(n=>{if(!seen.has(n))n.o=o++;rows[n.g].push(n)});
+rows.forEach(r=>{r.sort((a,b)=>a.o-b.o);r.forEach((n,i)=>n.x=i*W)});
+for(let it=0;it<14;it++){const dn=it%2==0;for(let k=0;k<=G;k++){const r=rows[dn?k:G-k];
+r.forEach(n=>{const nb=dn?n.P:n.kids;n.d=nb.length?nb.reduce((a,b)=>a+b.x,0)/nb.length:n.x});
+r.sort((a,b)=>a.d-b.d);let px=-1e9;r.forEach(n=>{n.x=Math.max(n.d,px+W);px=n.x});
+const sh=r.reduce((a,n)=>a+n.d-n.x,0)/r.length;r.forEach(n=>n.x+=sh)}}
+A.forEach(n=>n.y=n.g*H);
+const NS='http://www.w3.org/2000/svg',el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const wrap=(s,m)=>{const o=[];let l='';s.split(' ').forEach(w=>{if((l+' '+w).trim().length>m){o.push(l);l=w}else l=(l+' '+w).trim()});o.push(l);return o};
+const svg=document.getElementById('s'),wd=document.getElementById('w');
+const edges=[];
+const eg=document.getElementById('lg2');
+A.forEach(c=>c.P.forEach(p=>{const d=`M${p.x},${p.y+18}V${c.y-46}H${c.x}V${c.y-18}`;edges.push({a:p,b:c,e:[el('path',{class:'e s',d},eg),el('path',{class:'e',d},eg)]})}));
+A.forEach(n=>{const c=PR.has(n.id)?'p':TI.has(n.id)?'t':'o';
+const g=el('g',{class:'n c'+c,transform:`translate(${n.x},${n.y})`},document.getElementById('ng'));n.g2=g;g.dataset.id=n.id;
+el('rect',{x:-75,y:-19,width:150,height:38,rx:2},g);el('text',{class:'nm',y:5},g).textContent=n.name;
+let y=37;wrap(n.role,26).forEach(l=>{el('text',{class:'d r',y},g).textContent=l;y+=13});y+=3;
+wrap(n.rel,28).forEach(l=>{el('text',{class:'d l',y},g).textContent=l;y+=13})});
+document.getElementById('dl').innerHTML=A.map(n=>`<option value="${n.name}">`).join('');
+let C={x:0,y:0,k:1};const vw=()=>[svg.clientWidth,svg.clientHeight];
+const apply=()=>{wd.setAttribute('transform',`translate(${C.x},${C.y}) scale(${C.k})`);svg.classList.toggle('z',C.k>1.3)};
+const zoomAt=(px,py,f)=>{const k=Math.min(6,Math.max(.04,C.k*f)),r=k/C.k;C.x=px-(px-C.x)*r;C.y=py-(py-C.y)*r;C.k=k;apply()};
+function go(t,ms=800){const s={...C},t0=performance.now();(function f(now){let u=Math.min(1,(now-t0)/ms);u=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+C={k:s.k*Math.pow(t.k/s.k,u),x:s.x+(t.x-s.x)*u,y:s.y+(t.y-s.y)*u};apply();if(u<1)requestAnimationFrame(f)})(t0)}
+let foc=null;
+function focus(n){const[w,h]=vw(),k=2.6;if(foc){foc.g2.classList.remove('f');edges.forEach(e=>e.e.forEach(x=>x.classList.remove('h')))}
+foc=n;n.g2.classList.add('f');n.g2.parentNode.appendChild(n.g2);edges.forEach(e=>{if(e.a==n||e.b==n)e.e.forEach(x=>x.classList.add('h'))});
+go({k,x:w/2-n.x*k,y:h/2-(n.y+25)*k})}
+function fit(){const[w,h]=vw(),xs=A.map(n=>n.x),mx=Math.min(...xs)-100,Mx=Math.max(...xs)+100,my=-60,My=G*H+120,k=Math.min(w/(Mx-mx),h/(My-my));
+go({k,x:(w-(Mx-mx)*k)/2-mx*k,y:(h-(My-my)*k)/2-my*k+20},600)}
+const ps=new Map();let mv=0,dt=null,pd=0;
+svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);ps.set(e.pointerId,[e.clientX,e.clientY]);mv=0;dt=e.target.closest('.n');pd=ps.size==2?Math.hypot(...[0,1].map(i=>[...ps.values()][0][i]-[...ps.values()][1][i])):0});
+svg.addEventListener('pointermove',e=>{if(!ps.has(e.pointerId))return;const o=ps.get(e.pointerId),n=[e.clientX,e.clientY];
+if(ps.size==1){C.x+=n[0]-o[0];C.y+=n[1]-o[1];mv+=Math.abs(n[0]-o[0])+Math.abs(n[1]-o[1]);apply()}
+ps.set(e.pointerId,n);if(ps.size==2){const[a,b]=[...ps.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,Math.pow(d/pd,2.2));pd=d;mv=99}});
+const up=e=>{ps.delete(e.pointerId);pd=0;if(e.type=='pointerup'&&mv<5&&dt&&ps.size==0)focus(N[dt.dataset.id])};
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.ctrlKey?.009:.0018)))},{passive:false});
+const c2=f=>{const[w,h]=vw();zoomAt(w/2,h/2,f)};
+document.getElementById('zi').onclick=()=>c2(1.4);document.getElementById('zo').onclick=()=>c2(1/1.4);document.getElementById('fit').onclick=()=>{if(foc){foc.g2.classList.remove('f');foc=null;edges.forEach(e=>e.e.forEach(x=>x.classList.remove('h')))}fit()};
+const q=document.getElementById('q');
+function search(){const v=q.value.trim().toLowerCase();if(!v)return;
+const n=A.find(n=>n.name.toLowerCase()==v)||A.find(n=>n.name.toLowerCase().startsWith(v))||A.find(n=>n.name.toLowerCase().includes(v)||n.id==v);
+if(n){q.classList.remove('bad');q.blur();focus(n)}else{q.classList.add('bad')}}
+q.addEventListener('keydown',e=>{if(e.key=='Enter')search()});q.addEventListener('change',search);
+addEventListener('resize',apply);
+addEventListener('keydown',e=>{if(e.target==q||!e.key.startsWith('Arrow'))return;e.preventDefault();
+if(!foc){focus(N.zeus);return}
+const r=rows[foc.g],i=r.indexOf(foc);let t=null;
+if(e.key=='ArrowLeft')t=r[i-1];else if(e.key=='ArrowRight')t=r[i+1];
+else{const r2=rows[foc.g+(e.key=='ArrowUp'?-1:1)];if(r2)t=r2.reduce((a,b)=>Math.abs(b.x-foc.x)<Math.abs(a.x-foc.x)?b:a)}
+if(t)focus(t)});
+C={x:0,y:0,k:.2};fit();
+</script></body></html>
